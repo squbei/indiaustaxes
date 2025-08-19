@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Comparison Calculator: India vs. California</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .input-card {
+            background-color: #f3f4f6;
+            border-left: 4px solid #4f46e5;
+        }
+        .disclaimer {
+            background-color: #fefce8;
+            color: #854d0e;
+            border-left: 4px solid #facc15;
+        }
+        h1, h2 {
+            font-weight: 700;
+        }
+        h3 {
+            font-weight: 600;
+        }
+        h4 {
+            font-weight: 500;
+            color: #4338ca; /* Indigo-700 */
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            text-align: right;
+            font-family: 'Inter', sans-serif;
+        }
+        .output-value {
+            font-weight: 600;
+        }
+        .step {
+            padding-left: 1rem;
+            border-left: 2px solid #e5e7eb;
+            margin-left: 0.5rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .sub-step {
+            padding-left: 1rem;
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+        }
+        .final-summary-card {
+             background-color: #eef2ff;
+             border-top: 4px solid #4f46e5;
+        }
+        .rules-card {
+            background-color: #fafafa;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl text-gray-900 mb-2">Tax Scenario Comparison</h1>
+            <p class="text-lg text-gray-600">U.S. Citizen Couple (Married Filing Jointly in U.S.)</p>
+        </header>
+
+        <!-- Income Input Section -->
+        <div class="card input-card">
+            <h2 class="text-xl text-gray-800 mb-4">Enter Your Annual Income (in USD)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                <div>
+                    <label for="ltcg" class="block text-sm font-medium text-gray-700">Long-Term Capital Gains</label>
+                    <input type="number" id="ltcg" class="input-field mt-1" value="100000" oninput="calculateTaxes()">
+                </div>
+                <div>
+                    <label for="q_div" class="block text-sm font-medium text-gray-700">Qualified Dividends</label>
+                    <input type="number" id="q_div" class="input-field mt-1" value="50000" oninput="calculateTaxes()">
+                </div>
+                <div class="md:col-span-2">
+                    <label for="ordinary_income" class="block text-sm font-medium text-gray-700">Ordinary Income (Salary, STCG, Interest, Business Income, etc.)</label>
+                    <input type="number" id="ordinary_income" class="input-field mt-1" value="0" oninput="calculateTaxes()">
+                </div>
+                <div>
+                    <label for="rent" class="block text-sm font-medium text-gray-700">Rental Income (Gross)</label>
+                    <input type="number" id="rent" class="input-field mt-1" value="0" oninput="calculateTaxes()">
+                </div>
+                <div>
+                    <label for="ira_401k" class="block text-sm font-medium text-gray-700">401k / Traditional IRA Distributions</label>
+                    <input type="number" id="ira_401k" class="input-field mt-1" value="0" oninput="calculateTaxes()">
+                </div>
+                 <div>
+                    <label for="ss_benefits" class="block text-sm font-medium text-gray-700">Social Security Benefits</label>
+                    <input type="number" id="ss_benefits" class="input-field mt-1" value="0" oninput="calculateTaxes()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Columns -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- SCENARIO 1: LIVING IN INDIA -->
+            <div class="card">
+                <h2 class="text-2xl text-center text-indigo-700 mb-6">Scenario 1: Living in India</h2>
+                
+                <div class="mb-6 card rules-card p-4">
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">Key Indian Tax Rules Applied</h3>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+                        <li><strong>Individual Filing:</strong> India requires separate tax filings. All income is split 50/50 between spouses for this calculation.</li>
+                        <li><strong>LTCG on Foreign Stocks:</strong> Gains from assets held over **24 months** are long-term. Per the 2024 Budget, these are taxed at a flat **12.5%** without indexation.</li>
+                        <li><strong>Dividends:</strong> India does not have a "qualified dividend" concept. All dividends are taxed at normal slab rates. The U.S. withholds **25%** tax, which can be claimed as a Foreign Tax Credit (FTC) in India.</li>
+                        <li><strong>Social Security:</strong> Per Article 20(2) of the U.S.-India DTAA, U.S. Social Security is taxable **only in the U.S.** and is therefore exempt from Indian tax.</li>
+                        <li><strong>Section 87A Rebate:</strong> If an individual's total taxable income is **₹7,00,000 or less**, a tax rebate makes their final tax on slab income zero. This rebate does not apply to tax on LTCG.</li>
+                    </ul>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-xl font-semibold mb-2">Indian Tax Liability</h3>
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <p class="text-xs text-gray-600 mb-2">Calculation is for one spouse on 50% of total income, then multiplied by 2.</p>
+                        <div class="space-y-3 text-sm">
+                             <div class="step">
+                                <p><strong>1. Determine Income Taxable in India</strong></p>
+                                <div class="sub-step">
+                                    <p>Social Security is <span class="font-bold text-green-600">EXCLUDED</span> from Indian income per DTAA Article 20(2).</p>
+                                    <p>All other worldwide income is taxable.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <p><strong>2. Base Tax Calculation (per spouse)</strong></p>
+                                <div class="sub-step">
+                                    <p>Tax on LTCG (at 12.5%): <span id="s1_india_ltcg_tax_val" class="output-value">₹0</span></p>
+                                    <p>Tax on Slab Income (before FTC): <span id="s1_india_slab_tax_val" class="output-value">₹0</span></p>
+                                    <p>U.S. Tax Withheld on Dividends: <span id="s1_us_withholding" class="output-value">₹0</span></p>
+                                    <p>FTC Claimed in India: <span id="s1_india_ftc" class="output-value text-green-600">-₹0</span></p>
+                                    <p class="font-semibold mt-1">Total Base Tax: <span id="s1_india_base_tax" class="output-value">₹0</span></p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <p><strong>3. Apply Rebate, Surcharge & Cess (per spouse)</strong></p>
+                                <div class="sub-step">
+                                     <p>Total Taxable Income (<span id="s1_total_income_inr"></span>) falls in the <span id="s1_surcharge_bracket" class="output-value">0%</span> bracket.</p>
+                                    <p>Tax after Rebate (if applicable): <span id="s1_tax_after_rebate" class="output-value">₹0</span></p>
+                                    <p>Surcharge: <span id="s1_india_surcharge" class="output-value">₹0</span></p>
+                                    <p>Cess (at 4%): <span id="s1_india_cess" class="output-value">₹0</span></p>
+                                </div>
+                            </div>
+                             <div class="step">
+                                <p><strong>4. Total for Couple</strong></p>
+                                <p class="sub-step">Final Tax per spouse (<span id="s1_tax_per_spouse"></span>) x 2</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-200 text-center">
+                            <p class="font-semibold">Total Indian Tax (Couple): <span id="s1_total_india_tax" class="text-red-700 text-lg">~$0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">U.S. & State Tax Liability</h3>
+                     <div class="p-4 bg-gray-50 rounded-lg">
+                        <p class="text-sm">Potential U.S. Federal Tax (before credits): <span id="s1_potential_us_tax" class="output-value">$0</span></p>
+                        <p class="text-sm">Foreign Tax Credit Applied: <span id="s1_ftc_applied" class="output-value text-green-600">-$0</span></p>
+                        <hr class="my-2">
+                        <p class="font-semibold text-center">Final U.S. Federal Tax: <span id="s1_final_us_tax" class="text-green-700 text-lg">$0</span></p>
+                        <p class="font-semibold text-center mt-2">Final California Tax: <span class="text-green-700 text-lg">$0</span> <span class="text-xs">(as non-resident)</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCENARIO 2: LIVING IN CALIFORNIA -->
+            <div class="card">
+                <h2 class="text-2xl text-center text-indigo-700 mb-6">Scenario 2: Living in California</h2>
+                
+                 <div class="mb-6 card rules-card p-4">
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">Key U.S. & CA Tax Rules Applied</h3>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+                        <li><strong>Filing Status:</strong> Calculations are for Married Filing Jointly.</li>
+                        <li><strong>Federal LTCG & Dividends:</strong> Taxed at preferential rates (0%, 15%, 20%) which are lower than ordinary income rates.</li>
+                        <li><strong>California LTCG & Dividends:</strong> California does **not** have special rates. Capital gains and dividends are taxed at the same progressive slab rates as ordinary income.</li>
+                        <li><strong>Social Security:</strong> A portion (up to 85%) is taxable at the Federal level depending on total income. California **does not tax** Social Security benefits at all.</li>
+                    </ul>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-xl font-semibold mb-2">U.S. Federal Tax Liability</h3>
+                     <div class="p-4 bg-gray-50 rounded-lg">
+                        <div class="space-y-3 text-sm">
+                            <div class="step">
+                                <p><strong>1. Calculate Taxable Social Security</strong></p>
+                                <div class="sub-step">
+                                    <p>Combined Income for SS Test: <span id="s2_ss_test_income" class="output-value">$0</span></p>
+                                    <p class="font-semibold">Taxable Portion of SS: <span id="s2_taxable_ss" class="output-value">$0</span></p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <p><strong>2. Calculate Final Taxable Income</strong></p>
+                                <div class="sub-step">
+                                    <p>Total Income (incl. Taxable SS): <span id="s2_total_us_income" class="output-value">$0</span></p>
+                                    <p>Standard Deduction (MFJ): <span class="output-value">-$29,200</span></p>
+                                    <p class="font-semibold">Final Taxable Income: <span id="s2_us_taxable_income" class="output-value">$0</span></p>
+                                </div>
+                            </div>
+                             <div class="step">
+                                <p><strong>3. Calculate Federal Tax by Income Type</strong></p>
+                                <div class="sub-step">
+                                    <p>Tax on Ordinary Income: <span id="s2_us_ordinary_tax" class="output-value">$0</span></p>
+                                    <p>Tax on Capital Gains & Dividends: <span id="s2_us_capital_tax" class="output-value">$0</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-200 text-center">
+                            <p class="font-semibold">Final U.S. Federal Tax: <span id="s2_final_us_tax" class="text-red-700 text-lg">~$0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">California State Tax Liability</h3>
+                     <div class="p-4 bg-gray-50 rounded-lg">
+                         <div class="space-y-3 text-sm">
+                            <div class="step">
+                                <p><strong>1. Calculate Taxable Income</strong></p>
+                                <div class="sub-step">
+                                    <p>Total CA Income (SS is not taxed): <span id="s2_ca_total_income" class="output-value">$0</span></p>
+                                    <p>CA Standard Deduction (MFJ): <span class="output-value">-$11,622</span></p>
+                                    <p class="font-semibold">CA Taxable Income: <span id="s2_ca_taxable_income" class="output-value">$0</span></p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <p><strong>2. Calculate CA Tax</strong></p>
+                                <p class="sub-step">Tax is calculated across CA's progressive brackets. All income, including capital gains, is taxed at the same rates.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-200 text-center">
+                            <p class="font-semibold">Final California Tax: <span id="s2_final_ca_tax" class="text-red-700 text-lg">~$0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Summary -->
+        <div class="card final-summary-card">
+            <h2 class="text-2xl text-center text-gray-900 mb-4">Total Tax Burden Comparison</h2>
+            <div class="flex justify-around items-center text-center">
+                <div>
+                    <h3 class="text-lg font-semibold text-indigo-800">Scenario 1: Living in India</h3>
+                    <p id="summary_total_india" class="text-3xl font-bold text-red-600 mt-2">~$0</p>
+                </div>
+                <div class="text-gray-400 text-4xl font-light">vs</div>
+                <div>
+                    <h3 class="text-lg font-semibold text-indigo-800">Scenario 2: Living in California</h3>
+                    <p id="summary_total_ca" class="text-3xl font-bold text-green-700 mt-2">~$0</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card disclaimer">
+            <h3 class="text-lg font-semibold mb-2">Disclaimer</h3>
+            <p>This calculator is for informational and illustrative purposes only, based on 2024/2025 tax rules. Tax laws are complex and subject to change. This does not constitute legal or financial advice. Please consult with a qualified tax professional specializing in U.S.-India international tax law.</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateTaxes() {
+            // --- 1. GET USER INPUTS ---
+            const ltcg = parseFloat(document.getElementById('ltcg').value) || 0;
+            const q_div = parseFloat(document.getElementById('q_div').value) || 0;
+            const ordinary_income_input = parseFloat(document.getElementById('ordinary_income').value) || 0;
+            const rent = parseFloat(document.getElementById('rent').value) || 0;
+            const ira_401k = parseFloat(document.getElementById('ira_401k').value) || 0;
+            const ss_benefits = parseFloat(document.getElementById('ss_benefits').value) || 0;
+            const format = (num, prefix = '$') => `${prefix}${Math.round(num).toLocaleString()}`;
+
+            // --- SCENARIO 1: LIVING IN INDIA ---
+            const ltcg_s1_spouse = ltcg / 2;
+            const q_div_s1_spouse = q_div / 2;
+            const ordinary_income_s1_spouse = ordinary_income_input / 2;
+            const rent_s1_spouse = rent / 2;
+            const ira_401k_s1_spouse = ira_401k / 2;
+            const ss_benefits_s1_spouse = 0; 
+
+            const { total_india_tax: tax_per_spouse, base_tax_inr, slab_tax_inr, ltcg_tax_inr, surcharge_inr, cess_inr, total_income_inr, surcharge_bracket_text, tax_after_rebate_inr, us_withholding_inr, india_ftc_inr } = calculateIndianTaxForIndividual(ltcg_s1_spouse, q_div_s1_spouse, ordinary_income_s1_spouse, rent_s1_spouse, ira_401k_s1_spouse, ss_benefits_s1_spouse);
+            
+            const total_india_tax_s1 = tax_per_spouse * 2;
+
+            const { total_us_tax: potential_us_tax_s1 } = calculateUSFederalTax(ltcg, q_div, ordinary_income_input, rent, ira_401k, ss_benefits);
+            const final_us_tax_s1 = Math.max(0, potential_us_tax_s1 - total_india_tax_s1);
+            
+            // --- SCENARIO 2: LIVING IN CALIFORNIA ---
+            const { total_us_tax: final_us_tax_s2, taxable_income: us_taxable_income_s2, ordinary_tax: us_ordinary_tax_s2, capital_tax: us_capital_tax_s2, taxable_ss: s2_taxable_ss, ss_test_income: s2_ss_test_income, total_income: s2_total_us_income } = calculateUSFederalTax(ltcg, q_div, ordinary_income_input, rent, ira_401k, ss_benefits);
+
+            const ca_std_deduction_mfj = 11622;
+            const ca_income = ltcg + q_div + ordinary_income_input + rent + ira_401k;
+            const ca_taxable_income = Math.max(0, ca_income - ca_std_deduction_mfj);
+            let final_ca_tax_s2 = 0;
+            if (ca_taxable_income > 1442628) final_ca_tax_s2 += (ca_taxable_income - 1442628) * 0.123;
+            if (ca_taxable_income > 865574) final_ca_tax_s2 += (Math.min(ca_taxable_income, 1442628) - 865574) * 0.113;
+            if (ca_taxable_income > 721318) final_ca_tax_s2 += (Math.min(ca_taxable_income, 865574) - 721318) * 0.103;
+            if (ca_taxable_income > 141212) final_ca_tax_s2 += (Math.min(ca_taxable_income, 721318) - 141212) * 0.093;
+            if (ca_taxable_income > 111732) final_ca_tax_s2 += (Math.min(ca_taxable_income, 141212) - 111732) * 0.08;
+            if (ca_taxable_income > 80490) final_ca_tax_s2 += (Math.min(ca_taxable_income, 111732) - 80490) * 0.06;
+            if (ca_taxable_income > 50998) final_ca_tax_s2 += (Math.min(ca_taxable_income, 80490) - 50998) * 0.04;
+            if (ca_taxable_income > 21512) final_ca_tax_s2 += (Math.min(ca_taxable_income, 50998) - 21512) * 0.02;
+            if (ca_taxable_income > 0) final_ca_tax_s2 += Math.min(ca_taxable_income, 21512) * 0.01;
+
+            const total_tax_s1 = total_india_tax_s1 + final_us_tax_s1;
+            const total_tax_s2 = final_us_tax_s2 + final_ca_tax_s2;
+
+            // --- UPDATE WEBPAGE ---
+            // Scenario 1
+            document.getElementById('s1_india_ltcg_tax_val').textContent = format(ltcg_tax_inr, '₹');
+            document.getElementById('s1_india_slab_tax_val').textContent = format(slab_tax_inr, '₹');
+            document.getElementById('s1_us_withholding').textContent = format(us_withholding_inr, '₹');
+            document.getElementById('s1_india_ftc').textContent = format(india_ftc_inr, '-₹');
+            document.getElementById('s1_india_base_tax').textContent = format(base_tax_inr, '₹');
+            document.getElementById('s1_total_income_inr').textContent = format(total_income_inr, '₹');
+            document.getElementById('s1_tax_after_rebate').textContent = format(tax_after_rebate_inr, '₹');
+            document.getElementById('s1_surcharge_bracket').textContent = surcharge_bracket_text;
+            document.getElementById('s1_india_surcharge').textContent = format(surcharge_inr, '₹');
+            document.getElementById('s1_india_cess').textContent = format(cess_inr, '₹');
+            document.getElementById('s1_tax_per_spouse').textContent = format(tax_per_spouse * 85, '₹');
+            document.getElementById('s1_total_india_tax').textContent = format(total_india_tax_s1);
+            document.getElementById('s1_potential_us_tax').textContent = format(potential_us_tax_s1);
+            document.getElementById('s1_ftc_applied').textContent = `-${format(Math.min(potential_us_tax_s1, total_india_tax_s1))}`;
+            document.getElementById('s1_final_us_tax').textContent = format(final_us_tax_s1);
+            
+            // Scenario 2
+            document.getElementById('s2_ss_test_income').textContent = format(s2_ss_test_income);
+            document.getElementById('s2_taxable_ss').textContent = format(s2_taxable_ss);
+            document.getElementById('s2_total_us_income').textContent = format(s2_total_us_income);
+            document.getElementById('s2_us_taxable_income').textContent = format(us_taxable_income_s2);
+            document.getElementById('s2_us_ordinary_tax').textContent = format(us_ordinary_tax_s2);
+            document.getElementById('s2_us_capital_tax').textContent = format(us_capital_tax_s2);
+            document.getElementById('s2_final_us_tax').textContent = format(final_us_tax_s2);
+            document.getElementById('s2_ca_total_income').textContent = format(ca_income);
+            document.getElementById('s2_ca_taxable_income').textContent = format(ca_taxable_income);
+            document.getElementById('s2_final_ca_tax').textContent = format(final_ca_tax_s2);
+
+            // Final Summary
+            document.getElementById('summary_total_india').textContent = format(total_tax_s1);
+            document.getElementById('summary_total_ca').textContent = format(total_tax_s2);
+        }
+
+        function calculateIndianTaxForIndividual(ltcg, q_div, ordinary_income_input, rent, ira_401k, ss_benefits) {
+            const USD_TO_INR = 85;
+            const india_net_rent = rent * 0.70;
+            const slab_income_usd = q_div + ordinary_income_input + india_net_rent + ira_401k + ss_benefits;
+            const total_income_inr = (ltcg + slab_income_usd) * USD_TO_INR;
+
+            const ltcg_tax = ltcg * 0.125;
+
+            const slab_income_inr = slab_income_usd * USD_TO_INR;
+            let slab_tax_inr = 0;
+            if (slab_income_inr > 1500000) slab_tax_inr += (slab_income_inr - 1500000) * 0.30;
+            if (slab_income_inr > 1200000) slab_tax_inr += (Math.min(slab_income_inr, 1500000) - 1200000) * 0.20;
+            if (slab_income_inr > 900000)  slab_tax_inr += (Math.min(slab_income_inr, 1200000) - 900000) * 0.15;
+            if (slab_income_inr > 600000)  slab_tax_inr += (Math.min(slab_income_inr, 900000) - 600000) * 0.10;
+            if (slab_income_inr > 300000)  slab_tax_inr += (Math.min(slab_income_inr, 600000) - 300000) * 0.05;
+            
+            const us_withholding_on_div = q_div * 0.25;
+            const us_withholding_inr = us_withholding_on_div * USD_TO_INR;
+            
+            let tax_on_dividends_inr = 0;
+            if (slab_income_inr > 0) {
+                 tax_on_dividends_inr = slab_tax_inr * (q_div * USD_TO_INR / slab_income_inr);
+            }
+            
+            const india_ftc_inr = Math.min(tax_on_dividends_inr, us_withholding_inr);
+            const slab_tax_after_ftc_inr = slab_tax_inr - india_ftc_inr;
+
+            let tax_after_rebate_inr = slab_tax_after_ftc_inr;
+            if (total_income_inr <= 700000) {
+                tax_after_rebate_inr = 0;
+            }
+            const slab_tax = tax_after_rebate_inr / USD_TO_INR;
+            
+            const base_tax = ltcg_tax + slab_tax;
+            const base_tax_inr = base_tax * USD_TO_INR;
+
+            let overall_surcharge_rate = 0;
+            let surcharge_bracket_text = "0%";
+            if (total_income_inr > 50000000) { overall_surcharge_rate = 0.25; surcharge_bracket_text = "25% (Above 5 Cr)"; }
+            else if (total_income_inr > 20000000) { overall_surcharge_rate = 0.25; surcharge_bracket_text = "25% (2 Cr to 5 Cr)"; }
+            else if (total_income_inr > 10000000) { overall_surcharge_rate = 0.15; surcharge_bracket_text = "15% (1 Cr to 2 Cr)"; }
+            else if (total_income_inr > 5000000) { overall_surcharge_rate = 0.10;  surcharge_bracket_text = "10% (50 Lk to 1 Cr)";}
+
+            const surcharge_cap_rate = 0.15;
+            const surcharge_on_ltcg_tax = ltcg_tax * Math.min(overall_surcharge_rate, surcharge_cap_rate);
+
+            let tax_on_dividends = 0;
+            if (slab_income_usd > 0) {
+                tax_on_dividends = slab_tax * (q_div / slab_income_usd);
+            }
+            const tax_on_other_slab_income = slab_tax - tax_on_dividends;
+
+            const surcharge_on_dividend_tax = tax_on_dividends * Math.min(overall_surcharge_rate, surcharge_cap_rate);
+            const surcharge_on_other_tax = tax_on_other_slab_income * overall_surcharge_rate;
+            const surcharge = surcharge_on_ltcg_tax + surcharge_on_dividend_tax + surcharge_on_other_tax;
+
+            const tax_plus_surcharge = base_tax + surcharge;
+            const cess = tax_plus_surcharge * 0.04;
+            const total_india_tax = tax_plus_surcharge + cess;
+
+            return { total_india_tax, base_tax_inr, slab_tax_inr: slab_tax_inr, ltcg_tax_inr: ltcg_tax * USD_TO_INR, surcharge_inr: surcharge * USD_TO_INR, cess_inr: cess * USD_TO_INR, total_income_inr, surcharge_bracket_text, tax_after_rebate_inr, us_withholding_inr, india_ftc_inr };
+        }
+
+        function calculateUSFederalTax(ltcg, q_div, ordinary_income_input, rent, ira_401k, ss_benefits) {
+            const us_std_deduction_mfj = 29200;
+            const non_ss_income = ltcg + q_div + ordinary_income_input + rent + ira_401k;
+            
+            const ss_test_income = non_ss_income + (ss_benefits / 2);
+            let taxable_ss = 0;
+            if (ss_test_income > 44000) {
+                taxable_ss = Math.min(ss_benefits * 0.85, (ss_test_income - 44000) * 0.85 + Math.min(6000, ss_benefits * 0.5));
+            } else if (ss_test_income > 32000) {
+                taxable_ss = Math.min(ss_benefits * 0.5, (ss_test_income - 32000) * 0.5);
+            }
+
+            const ordinary_income = ordinary_income_input + rent + ira_401k + taxable_ss;
+            const capital_income = ltcg + q_div;
+            const total_income = ordinary_income + capital_income;
+            const taxable_income = Math.max(0, total_income - us_std_deduction_mfj);
+
+            const cap_gains_0_bracket = 98450;
+            const ord_10_bracket = 24550;
+            const ord_12_bracket = 100200;
+            const ord_22_bracket = 215950;
+            
+            let ordinary_tax = 0;
+            let taxable_ordinary = Math.min(taxable_income, ordinary_income);
+            if (taxable_ordinary > ord_22_bracket) ordinary_tax += (taxable_ordinary - ord_22_bracket) * 0.24;
+            if (taxable_ordinary > ord_12_bracket) ordinary_tax += (Math.min(taxable_ordinary, ord_22_bracket) - ord_12_bracket) * 0.22; 
+            if (taxable_ordinary > ord_10_bracket) ordinary_tax += (Math.min(taxable_ordinary, ord_12_bracket) - ord_10_bracket) * 0.12;
+            if (taxable_ordinary > 0) ordinary_tax += Math.min(taxable_ordinary, ord_10_bracket) * 0.10;
+
+            let capital_tax = 0;
+            let taxable_capital = taxable_income - taxable_ordinary;
+            if (taxable_capital > 0) {
+                const remaining_0_bracket = Math.max(0, cap_gains_0_bracket - taxable_ordinary);
+                const capital_in_0_bracket = Math.min(taxable_capital, remaining_0_bracket);
+                const capital_in_15_bracket = taxable_capital - capital_in_0_bracket;
+                capital_tax = capital_in_15_bracket * 0.15;
+            }
+
+            const total_us_tax = ordinary_tax + capital_tax;
+            return { total_us_tax, taxable_income, ordinary_tax, capital_tax, taxable_ss, ss_test_income, total_income };
+        }
+
+        window.onload = calculateTaxes;
+    </script>
+</body>
+</html>
